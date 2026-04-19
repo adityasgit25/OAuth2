@@ -1,0 +1,4 @@
+app:
+  cookie:
+    # Development profile keeps Secure off so cookies work over http://localhost.
+    secure: false

@@ -1,0 +1,57 @@
+server:
+  # Port where the backend HTTP server listens.
+  port: 8080
+
+spring:
+  application:
+    # Friendly application name shown inside Spring.
+    name: backend
+  datasource:
+    # In-memory H2 database for local development.
+    url: jdbc:h2:mem:oauth2demo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+  h2:
+    console:
+      # Exposes the browser-based H2 console at /h2-console.
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      # Keeps the database schema in sync with the JPA entities on startup.
+      ddl-auto: update
+    show-sql: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            # Google OAuth2 credentials used for the login handshake.
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid
+              - profile
+              - email
+
+app:
+  frontend:
+    # Browser origin allowed to call this backend with credentials.
+    origin: http://localhost:5173
+    # Frontend route the browser is sent to after successful login.
+    success-url: http://localhost:5173/post-login
+    # Failure landing page after OAuth login errors.
+    failure-url: http://localhost:8080/auth/error
+  cookie:
+    # Keep false for local HTTP; set true in production behind HTTPS.
+    secure: false
+  jwt:
+    # Generate a base64 secret with something like:
+    # openssl rand -base64 64
+    # Secret key used to sign and verify the application's access JWT.
+    secret: ${APP_JWT_SECRET}
+    # Number of seconds before the access JWT expires.
+    expiration-seconds: 3600
+  refresh-token:
+    # Number of seconds before the refresh token expires.
+    expiration-seconds: 1209600
